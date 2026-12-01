@@ -16,8 +16,7 @@ namespace BuildExeMaterialServices.Repository
          Task<IEnumerable<PurchaseOrderList >> GetforEdit(int CompanyId, int Branchid);
         Task<IEnumerable<PurchaseOrderList>> GetforEdit(int companyId, int branchid, int userid, int FinancialYearId, int IsAsset);
         Task<int> GetMaxOrderId(int CompanyId, int Branchid);
-        Task<int> GetMaxOrderId(int CompanyId, int Branchid, int financialyear);
-
+        Task<string> GetMaxOrderId(int CompanyId, int Branchid, int financialyear);
         Task<int> GetMaxOrderIdDelivery(int CompanyId, int Branchid, int financialyear);
 
         

@@ -53,16 +53,16 @@ namespace BuildExeMaterialServices.Controllers
             }
         }
         [HttpGet("{CompanyId}/{Branchid}/{financialyear}")]
-        [Authorize]
-        public async Task<IActionResult> Get(int CompanyId, int Branchid,int financialyear, [FromHeader] string mdhash, [FromHeader] int User)
+        // [Authorize]
+        public async Task<IActionResult> Get(int CompanyId, int Branchid, int financialyear, [FromHeader] string mdhash, [FromHeader] int User)
         {
-            if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
+            // if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
             {
                 try
-            {
-                var material = await _purchaseOrderRepository.GetMaxOrderId(CompanyId, Branchid, financialyear);
-                return new OkObjectResult(material);
-            }
+                {
+                    var orderId = await _purchaseOrderRepository.GetMaxOrderId(CompanyId, Branchid, financialyear);
+                    return new JsonResult(orderId);   // sends "LPO000865" as JSON
+                }
                 catch (Exception ex)
                 {
                     return StatusCode(500, new
@@ -72,10 +72,10 @@ namespace BuildExeMaterialServices.Controllers
                     });
                 }
             }
-            else
-            {
-                return Unauthorized("Invalid MdHash");
-            }
+            // else
+            // {
+            //     return Unauthorized("Invalid MdHash");
+            // }
         }
 
 
