@@ -55,6 +55,9 @@ namespace BuildExeHR.Repository
 
         Task<string> IssueCodeForTransfer(int BranchId, int ProjectId, int DivisionId,int MaterialTypeId,int MaterialId);
 
+        Task<IEnumerable<EmployeeJoiningModel>> GetforApproveduser(int companyid, int branchid, int UserId, int FinancialYearId);
+
+
 
 
 

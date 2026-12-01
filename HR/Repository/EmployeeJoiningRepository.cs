@@ -924,7 +924,34 @@ namespace BuildExeHR.Repository
 
         }
 
-        
+        public async Task<IEnumerable<EmployeeJoiningModel>> GetforApproveduser(int CompanyId, int BranchId, int UserId, int FinancialYearId)
+        {
+            try
+            {
+                var Id = new SqlParameter("@id", FinancialYearId);
+                var item = new SqlParameter("@json", "");
+                var companyId = new SqlParameter("@CompanyId", CompanyId);
+                var branchId = new SqlParameter("@BranchId", BranchId);
+                var userId = new SqlParameter("@UserId", UserId);
+                var Action = new SqlParameter("@Action", "16");
+
+                var _product = await _dbContext.tbl_EmployeeJoiningModel.FromSqlRaw("Stpro_EmployeeJoining @id,@json,@CompanyId,@BranchId,@UserId,@Action", Id, item, companyId, branchId, userId, Action).ToListAsync();
+
+                foreach (var detail in _product)
+                {
+                    detail.Password = Encription.DecryptString(detail.Password);
+                }
+                return _product;
+
+            }
+            catch (Exception ex)
+            {
+                Logger.ErrorLog(this.GetType().Name, MethodBase.GetCurrentMethod().Name, ex);
+                throw;
+            }
+        }
+
+
 
 
     }
