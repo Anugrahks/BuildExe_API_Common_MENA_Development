@@ -600,11 +600,8 @@ int FloorId, int SupplierId, int OrderCategoryId, int WorkNameId, DateTime Purch
             }
         }
 
-        public async Task<int> GetMaxOrderId(int CompanyId, int Branchid, int financialyear)
+        public async Task<string> GetMaxOrderId(int CompanyId, int Branchid, int financialyear)
         {
-
-            int orderID = 0;
-
             try
             {
                 DbCommand cmd = _dbContext.Database.GetDbConnection().CreateCommand();
@@ -618,24 +615,24 @@ int FloorId, int SupplierId, int OrderCategoryId, int WorkNameId, DateTime Purch
                 cmd.Parameters.Add(new SqlParameter("@BranchId", SqlDbType.Int) { Value = Branchid });
                 cmd.Parameters.Add(new SqlParameter("@UserId", SqlDbType.Int) { Value = financialyear });
                 cmd.Parameters.Add(new SqlParameter("@Action", SqlDbType.Int) { Value = Actions.SelectMaxOrderNofin });
+
                 if (cmd.Connection.State != ConnectionState.Open)
                 {
                     cmd.Connection.Open();
                 }
 
-                DbDataReader reader = await cmd.ExecuteReaderAsync();
+                using (DbDataReader reader = await cmd.ExecuteReaderAsync())
+                {
+                    var dataTable = new DataTable();
+                    dataTable.Load(reader);
 
-                var dataTable = new DataTable();
-                dataTable.Load(reader);
-
-                orderID = Convert.ToInt32(dataTable.Rows[0][0].ToString());
-                return orderID;
+                    return dataTable.Rows[0][0].ToString();   // e.g. "LPO000865"
+                }
             }
             catch (Exception ex)
             {
                 Logger.ErrorLog(this.GetType().Name, MethodBase.GetCurrentMethod().Name, ex);
-
-                return orderID;
+                throw;   // the controller returns a 500 with the real message instead of a silent 0
             }
         }
 
