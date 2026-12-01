@@ -933,7 +933,7 @@ namespace BuildExeHR.Repository
                 var companyId = new SqlParameter("@CompanyId", CompanyId);
                 var branchId = new SqlParameter("@BranchId", BranchId);
                 var userId = new SqlParameter("@UserId", UserId);
-                var Action = new SqlParameter("@Action", "16");
+                var Action = new SqlParameter("@Action", "17");
 
                 var _product = await _dbContext.tbl_EmployeeJoiningModel.FromSqlRaw("Stpro_EmployeeJoining @id,@json,@CompanyId,@BranchId,@UserId,@Action", Id, item, companyId, branchId, userId, Action).ToListAsync();
 
