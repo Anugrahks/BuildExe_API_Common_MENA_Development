@@ -20,5 +20,7 @@ namespace BuildExeHR.Repository
         Task<string> Getleavebyid(int id, int employeeid);
         Task<string> Showdetails(int monthid,int yearId, int companyid, int branchid, int financialyearid,int DurationId,DateTime FromDate,DateTime ToDate, int EmployeeId );
         Task<IEnumerable<Validation>> Datevalidation(int monthid, int financialyearid, int branchid, int DurationId, DateTime FromDate, DateTime ToDate, int employeeId);
+
+        Task<IEnumerable<AttendanceMonthlyList>> GetApproved(int companyId, int Branchid, int menuId, int userID, int FinancialYearId);
     }
 }
