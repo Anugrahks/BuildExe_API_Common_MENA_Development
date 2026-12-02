@@ -286,6 +286,32 @@ namespace BuildExeServices.Controllers
             return Unauthorized("Invalid MdHash");
         }
 
-       
+        [HttpGet("GetBankName/{BranchId}")]
+       // [Authorize]
+        public async Task<IActionResult> GetBankName(int BranchId, [FromHeader] string mdhash, [FromHeader] int User)
+        {
+           // if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
+            {
+                try
+                {
+                    var entity = await _recieptsRepository.GetBankName(BranchId);
+                    return new OkObjectResult(entity);
+                }
+                catch (Exception ex)
+                {
+                    return StatusCode(500, new
+                    {
+                        message = $"An error occurred: {ex.Message}",
+                        statusCode = 0
+                    });
+                }
+            }
+            //else
+            //{
+            //    return Unauthorized("Invalid MdHash");
+            //}
+        }
+
+
     }
 }
