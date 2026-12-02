@@ -37,5 +37,7 @@ namespace BuildExeServices.Repository
         Task<string> GetJobNumber(int CompanyId, int BranchId, int? ProjectId);
 
         Task<string> GetApproved(int CompanyId, int Branchid, int UserId, int FinancialYearId, int menuid = 6101);
+
+        Task<string> GetBankName(int branchId);
     }
 }

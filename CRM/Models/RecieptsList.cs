@@ -55,5 +55,6 @@ namespace BuildExeServices.Models
         public bool? IsService { get; set; }
 
         public int? JobId { get; set; }
+        public string? BankName { get; set; }
     }
 }
