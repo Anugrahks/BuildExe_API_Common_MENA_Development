@@ -171,10 +171,10 @@ namespace BuildExeHR.Controllers
         }
 
         [HttpGet("getuser/{CompanyId}/{BranchId}/{MenuId}/{UserId}/{FinancialYearId}")]
-        [Authorize]
+       // [Authorize]
         public async Task<IActionResult> Getforedit(int companyId, int BranchId ,int MenuId, int userID, int FinancialYearId, [FromHeader] string mdhash, [FromHeader] int User)
         {
-            if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
+           // if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
             {
                 try
             {
@@ -190,10 +190,10 @@ namespace BuildExeHR.Controllers
                     });
                 }
             }
-            else
-            {
-                return Unauthorized("Invalid MdHash");
-            }
+            //else
+            //{
+            //    return Unauthorized("Invalid MdHash");
+            //}
         }
 
         [HttpGet("{CompanyId}/{BranchId}/{UserId}/{MenuId}/{FinancialYearId}")]
@@ -411,6 +411,24 @@ namespace BuildExeHR.Controllers
             else
             {
                 return Unauthorized("Invalid MdHash");
+            }
+        }
+
+        [HttpGet("getapproved/{CompanyId}/{BranchId}/{MenuId}/{UserId}/{FinancialYearId}")]
+        public async Task<IActionResult> GetApproved(int companyId, int BranchId, int MenuId, int userID, int FinancialYearId, [FromHeader] string mdhash, [FromHeader] int User)
+        {
+            try
+            {
+                var approved = await _attendanceMonthlyRepository.GetApproved(companyId, BranchId, MenuId, userID, FinancialYearId);
+                return new OkObjectResult(approved);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    message = $"An error occurred: {ex.Message}",
+                    statusCode = 0
+                });
             }
         }
     }

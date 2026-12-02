@@ -30,6 +30,7 @@ namespace BuildExeHR.Repository
             showdetails=7,
             getleave=8,
             Insert1 = 10,
+            SelectApproved = 9
         }
 
         public AttendanceMonthlyRepository(HRContext dbContext)
@@ -363,6 +364,30 @@ namespace BuildExeHR.Repository
                     purcasedetails = purcasedetails + dataTable.Rows[i][0].ToString();
                 }
                 return purcasedetails;
+            }
+            catch (Exception ex)
+            {
+                Logger.ErrorLog(this.GetType().Name, MethodBase.GetCurrentMethod().Name, ex);
+                throw;
+            }
+        }
+
+        public async Task<IEnumerable<AttendanceMonthlyList>> GetApproved(int companyId, int Branchid, int menuId, int userID, int FinancialYearId)
+        {
+            try
+            {
+                var materialId = new SqlParameter("@materialId", menuId);
+                var item = new SqlParameter("@item", "");
+                var CompanyId = new SqlParameter("@CompanyId", FinancialYearId);
+                var BranchId = new SqlParameter("@BranchId", Branchid);
+                var userid = new SqlParameter("@userid", userID);
+                var EmplId = new SqlParameter("@EmplId", "");
+                var Action = new SqlParameter("@Action", Actions.SelectApproved);
+                var _product = await _dbContext.tbl_AttendanceMaster_MonthlyList
+                    .FromSqlRaw("Stpro_Attendance_Monthly @materialId,@item, @CompanyId, @BranchId,@userid,@EmplId, @Action",
+                        materialId, item, CompanyId, BranchId, userid, EmplId, Action)
+                    .ToListAsync();
+                return _product;
             }
             catch (Exception ex)
             {
