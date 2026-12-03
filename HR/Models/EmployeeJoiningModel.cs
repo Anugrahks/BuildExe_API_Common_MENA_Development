@@ -58,9 +58,12 @@ namespace BuildExeHR.Models
         public int ViewType { get; set; }
         public string JoiningTypeName { get; set; }
 
+        public DateTime? VisaDate { get; set; }
+
+
     }
 
-    
+
 }
 
 
