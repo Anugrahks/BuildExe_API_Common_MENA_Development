@@ -68,6 +68,7 @@ namespace BuildExeHR.Models
         public string? FabCardNo { get; set; }
         public string? IBAN { get; set; }
         public string? VisaSponsor { get; set; }
+        public DateTime? VisaDate { get; set; }
 
         public int DepartmentId { get; set; }
 
