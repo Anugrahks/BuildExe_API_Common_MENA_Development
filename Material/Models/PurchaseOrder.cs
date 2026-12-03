@@ -16,7 +16,7 @@ namespace BuildExeMaterialServices.Models
         public int BlockId { get; set; }
         public int FloorId { get; set; }
         public DateTime DateOrdered { get; set; }
-        public int orderId { get; set; }
+        public string orderId { get; set; }
         public string OrderNo { get; set; }
         public Int16 OrderTypeId { get; set; }
         public int OrderCategoryId { get; set; }
