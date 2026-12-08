@@ -55,7 +55,7 @@ namespace BuildExeServices.Models
         public string? ClientName { get; set; }
         public string? InvoiceNumber { get; set; }
         public string? BillNumber { get; set; }
-        public string? BankName { get; set; }     // new
+        public string? CustomerBankName { get; set; }
         public int? JobNumber { get; set; }
         public List<RecieptDetail> RecieptDetail { get; set; }
 
