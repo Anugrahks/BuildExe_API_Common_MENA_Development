@@ -111,6 +111,8 @@ namespace BuildExeBasic.Models
         [JsonProperty("BatchID")]
         public string? BatchId { get; set; }
 
+        public string? JobNo { get; set; }
+
 
 
     }

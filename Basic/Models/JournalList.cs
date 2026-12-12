@@ -39,5 +39,7 @@ namespace BuildExeBasic.Models
         public string ApprovalRemarks { get; set; }
 
         public string RejectRemarks { get; set; }
+
+        public string? JobNo { get; set; }
     }
 }
