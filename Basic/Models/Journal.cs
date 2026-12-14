@@ -93,6 +93,13 @@ namespace BuildExeBasic.Models
         public int EnquiryIdDet { get; set; }
 
         public string EnquiryNameDet { get; set; }
+
+        public int? CustomerId { get; set; }
+        public string? ClientName { get; set; }
+        public int? JobId { get; set; }
+        public string? JobNumber { get; set; }
+
+
         public string? JobNo { get; set; }
 
         public List<DocumentDetailsJour> DocumentDetails { get; set; }
