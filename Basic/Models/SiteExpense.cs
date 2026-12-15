@@ -67,8 +67,7 @@ namespace BuildExeBasic.Models
         public int? CustomerId { get; set; }
         public string ClientName { get; set; }
         public int? JobId { get; set; }
-        public string JobNumber { get; set; }
-
+        public int? JobNumber { get; set; }
         public List<DocumentDetails> DocumentDetails { get; set; }
     }
 
