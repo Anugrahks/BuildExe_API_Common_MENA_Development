@@ -32,5 +32,7 @@ namespace BuildExeBasic.Repository
         Task<string> getforApprovalsiteexpense(int CompanyId, int Branchid, int userid, int FinancialYearId);
 
         Task<string> Getbyidsiteexpense(int id);
+
+        Task<string> GetSiteExpenseJobNumbers(int companyId, int branchId);
     }
 }
