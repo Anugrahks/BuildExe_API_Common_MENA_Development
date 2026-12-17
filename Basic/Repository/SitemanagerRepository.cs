@@ -1099,5 +1099,36 @@ namespace BuildExeBasic.Repository
             }
         }
 
+        public async Task<string> GetSiteExpenseJobNumbers(int companyId, int branchId)
+        {
+            try
+            {
+                var conn = _dbContext.Database.GetDbConnection();
+                using DbCommand cmd = conn.CreateCommand();
+                cmd.CommandText = "dbo.Stpro_SitemanagerExpense";
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add(new SqlParameter("@Id", SqlDbType.Int) { Value = 0 });
+                cmd.Parameters.Add(new SqlParameter("@json", SqlDbType.NVarChar) { Value = "{}" });
+                cmd.Parameters.Add(new SqlParameter("@CompanyId", SqlDbType.Int) { Value = companyId });
+                cmd.Parameters.Add(new SqlParameter("@BranchId", SqlDbType.Int) { Value = branchId });
+                cmd.Parameters.Add(new SqlParameter("@Userid", SqlDbType.Int) { Value = 0 });
+                cmd.Parameters.Add(new SqlParameter("@Action", SqlDbType.Int) { Value = 7 });
+
+                if (conn.State != ConnectionState.Open) await conn.OpenAsync();
+
+                var sb = new System.Text.StringBuilder();
+                using var reader = await cmd.ExecuteReaderAsync();
+                while (await reader.ReadAsync()) sb.Append(reader.GetString(0));
+
+                return sb.Length == 0 ? "[]" : sb.ToString();
+            }
+            catch (Exception ex)
+            {
+                Logger.ErrorLog(this.GetType().Name, MethodBase.GetCurrentMethod().Name, ex);
+                throw;
+            }
+        }
+
     }
 }

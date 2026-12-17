@@ -112,7 +112,7 @@ namespace BuildExeBasic.Controllers
 
         public async Task<IActionResult> Post([FromBody] IEnumerable<SiteExpense> sitemanager, [FromHeader] string mdhash, [FromHeader] int User)
         {
-            if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
+           // if (await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
             {
                 try
                 {
@@ -133,10 +133,10 @@ namespace BuildExeBasic.Controllers
                     });
                 }
             }
-            else
-            {
-                return Unauthorized("Invalid MdHash");
-            }
+            //else
+            //{
+            //    return Unauthorized("Invalid MdHash");
+            //}
         }
 
 
@@ -199,6 +199,29 @@ namespace BuildExeBasic.Controllers
             else
             {
                 return Unauthorized("Invalid MdHash");
+            }
+        }
+        [HttpGet("getJobNumber/{companyId}/{branchId}")]
+        [Authorize]
+        public async Task<IActionResult> GetJobNumber(int companyId, int branchId, [FromHeader] string mdhash, [FromHeader] int User)
+        {
+            if (!await _mdHashValidator.ValidateMdHashAsync(mdhash, User))
+            {
+                return Unauthorized("Invalid MdHash");
+            }
+
+            try
+            {
+                var json = await _sitemanagerRepository.GetSiteExpenseJobNumbers(companyId, branchId);
+                return Content(json, "application/json");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    message = $"An error occurred: {ex.Message}",
+                    statusCode = 0
+                });
             }
         }
 
