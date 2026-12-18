@@ -113,6 +113,9 @@ namespace BuildExeBasic.Models
 
         public string? JobNo { get; set; }
 
+        public int? JobId { get; set; }
+        public int? JobNumber { get; set; }
+
 
 
     }
