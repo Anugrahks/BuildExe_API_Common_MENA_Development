@@ -43,6 +43,11 @@ namespace BuildExeHR.Repository
                     {
                         employee.Password = Encription.EncryptString(employee.Password);
                     }
+
+                    if (employee.VisaDate == new DateTime(1990, 1, 1))
+                    {
+                        employee.VisaDate = null;
+                    }
                 }
                 var Id = new SqlParameter("@Id", "0");
                 var x = JsonConvert.SerializeObject(employeeJoinings);
