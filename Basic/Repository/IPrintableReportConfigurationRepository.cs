@@ -60,7 +60,7 @@ namespace BuildExeBasic.Repository
 
         Task<IEnumerable<PrintableReportConfigurationList>> RecordId(int MenuId, int CompanyId, int BranchId, int RecordId);
 
-        Task<string> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId);
+        Task<string> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId);//new
 
 
 

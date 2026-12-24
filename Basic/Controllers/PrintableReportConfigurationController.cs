@@ -807,7 +807,7 @@ namespace BuildExeBasic.Controllers
 
 
 
-        [HttpGet("StaticPrintableSalarySlipMonthly/{BranchId}/{ReportId}/{EmployeeId}/{MonthId}/{YearId}")]
+        [HttpGet("StaticPrintableSalarySlipMonthly/{BranchId}/{ReportId}/{EmployeeId}/{MonthId}/{YearId}")]//new
         public async Task<IActionResult> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId)
         {
             try

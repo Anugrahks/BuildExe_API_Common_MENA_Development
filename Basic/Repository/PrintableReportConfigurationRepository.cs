@@ -847,7 +847,7 @@ namespace BuildExeBasic.Repository
         }
 
 
-        public async Task<string> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId)
+        public async Task<string> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId)//new
         {
             try
             {
