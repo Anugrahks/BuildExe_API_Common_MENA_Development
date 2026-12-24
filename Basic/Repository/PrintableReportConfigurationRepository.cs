@@ -845,5 +845,36 @@ namespace BuildExeBasic.Repository
                 throw;
             }
         }
+
+
+        public async Task<string> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId)//new
+        {
+            try
+            {
+                using DbCommand cmd = _dbContext.Database.GetDbConnection().CreateCommand();
+                cmd.CommandText = "dbo.Stpro_StaticPrintableSalarySlipMonthly";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@BranchId", SqlDbType.Int) { Value = BranchId });
+                cmd.Parameters.Add(new SqlParameter("@ReportId", SqlDbType.Int) { Value = ReportId });
+                cmd.Parameters.Add(new SqlParameter("@EmployeeId", SqlDbType.Int) { Value = EmployeeId });
+                cmd.Parameters.Add(new SqlParameter("@MonthId", SqlDbType.Int) { Value = MonthId });
+                cmd.Parameters.Add(new SqlParameter("@YearId", SqlDbType.Int) { Value = YearId });
+
+                if (cmd.Connection.State != ConnectionState.Open)
+                    await cmd.Connection.OpenAsync();
+
+                using DbDataReader reader = await cmd.ExecuteReaderAsync();
+                var dataTable = new DataTable();
+                dataTable.Load(reader);
+
+                string reportData = string.Concat(dataTable.Rows.Cast<DataRow>().Select(r => r[0].ToString()));
+                return reportData == "" ? "[]" : reportData;
+            }
+            catch (Exception ex)
+            {
+                Logger.ErrorLog(this.GetType().Name, MethodBase.GetCurrentMethod().Name, ex);
+                throw;
+            }
+        }
     }
 }
