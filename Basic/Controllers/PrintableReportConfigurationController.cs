@@ -266,7 +266,7 @@ namespace BuildExeBasic.Controllers
 
 
         [HttpGet("printable/{id}/{Menuid}")]
-        [Authorize]
+      //  [Authorize]
 
 
         public async Task<IActionResult> Getbyid(int id, int Menuid)
@@ -715,7 +715,7 @@ namespace BuildExeBasic.Controllers
 
 
         [HttpGet("StaticPrintableSiteService/{BranchId}/{ReportId}/{RecordId}")]
-        [Authorize]
+       // [Authorize]
         public async Task<IActionResult> StaticPrintableSiteService(int BranchId, int ReportId, int RecordId)
         {
             try
@@ -736,7 +736,7 @@ namespace BuildExeBasic.Controllers
 
 
         [HttpGet("StaticPrintableWorkshop/{BranchId}/{ReportId}/{RecordId}")]
-        [Authorize]
+       // [Authorize]
         public async Task<IActionResult> StaticPrintableWorkshop(int BranchId, int ReportId, int RecordId)
         {
             try
@@ -803,6 +803,23 @@ namespace BuildExeBasic.Controllers
         {
             var templates = await _printableReportConfigurationRepository.RecordId(id, companyId, branchId, recordId);
             return new OkObjectResult(templates);
+        }
+
+
+
+        [HttpGet("StaticPrintableSalarySlipMonthly/{BranchId}/{ReportId}/{EmployeeId}/{MonthId}/{YearId}")]
+        public async Task<IActionResult> StaticPrintableSalarySlipMonthly(int BranchId, int ReportId, int EmployeeId, int MonthId, int YearId)
+        {
+            try
+            {
+                var data = await _printableReportConfigurationRepository
+                    .StaticPrintableSalarySlipMonthly(BranchId, ReportId, EmployeeId, MonthId, YearId);
+                return new OkObjectResult(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = $"An error occurred: {ex.Message}", statusCode = 0 });
+            }
         }
 
     }
